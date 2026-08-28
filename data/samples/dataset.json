@@ -1,0 +1,145 @@
+{
+  "pairs": [
+    {
+      "pair_id": 0,
+      "source": "data/samples\\pair_00_source.png",
+      "reference": "data/samples\\pair_00_reference.png",
+      "ground_truth": {
+        "scale": 0.5,
+        "rotation_degrees": 0,
+        "translation_x": 50,
+        "translation_y": 30,
+        "brightness": 1.0,
+        "noise_level": 0,
+        "perspective": 0,
+        "affine_matrix": [
+          [
+            0.5,
+            0.0,
+            178.0
+          ],
+          [
+            -0.0,
+            0.5,
+            158.0
+          ]
+        ]
+      },
+      "num_ground_truth_points": 81,
+      "description": "Pair 0: scale=0.5, rotation=0\u00b0, translation=(50,30)"
+    },
+    {
+      "pair_id": 1,
+      "source": "data/samples\\pair_01_source.png",
+      "reference": "data/samples\\pair_01_reference.png",
+      "ground_truth": {
+        "scale": 1.0,
+        "rotation_degrees": 15,
+        "translation_x": -30,
+        "translation_y": 20,
+        "brightness": 1.2,
+        "noise_level": 0.02,
+        "perspective": 0,
+        "affine_matrix": [
+          [
+            0.9659258262890683,
+            0.25881904510252074,
+            -87.5346870762468
+          ],
+          [
+            -0.25881904510252074,
+            0.9659258262890683,
+            94.98066401624382
+          ]
+        ]
+      },
+      "num_ground_truth_points": 81,
+      "description": "Pair 1: scale=1.0, rotation=15\u00b0, translation=(-30,20)"
+    },
+    {
+      "pair_id": 2,
+      "source": "data/samples\\pair_02_source.png",
+      "reference": "data/samples\\pair_02_reference.png",
+      "ground_truth": {
+        "scale": 0.8,
+        "rotation_degrees": -25,
+        "translation_x": 100,
+        "translation_y": -50,
+        "brightness": 0.7,
+        "noise_level": 0.01,
+        "perspective": 2,
+        "affine_matrix": [
+          [
+            0.72504622962932,
+            -0.3380946093925596,
+            256.9403852193893
+          ],
+          [
+            0.3380946093925596,
+            0.72504622962932,
+            -66.16405478960117
+          ]
+        ]
+      },
+      "num_ground_truth_points": 81,
+      "description": "Pair 2: scale=0.8, rotation=-25\u00b0, translation=(100,-50)"
+    },
+    {
+      "pair_id": 3,
+      "source": "data/samples\\pair_03_source.png",
+      "reference": "data/samples\\pair_03_reference.png",
+      "ground_truth": {
+        "scale": 1.5,
+        "rotation_degrees": 45,
+        "translation_x": 0,
+        "translation_y": 0,
+        "brightness": 1.5,
+        "noise_level": 0.03,
+        "perspective": 0,
+        "affine_matrix": [
+          [
+            1.0606601717798214,
+            1.0606601717798214,
+            -287.05800795126856
+          ],
+          [
+            -1.0606601717798214,
+            1.0606601717798214,
+            256.0
+          ]
+        ]
+      },
+      "num_ground_truth_points": 81,
+      "description": "Pair 3: scale=1.5, rotation=45\u00b0, translation=(0,0)"
+    },
+    {
+      "pair_id": 4,
+      "source": "data/samples\\pair_04_source.png",
+      "reference": "data/samples\\pair_04_reference.png",
+      "ground_truth": {
+        "scale": 0.25,
+        "rotation_degrees": 0,
+        "translation_x": 0,
+        "translation_y": 0,
+        "brightness": 0.8,
+        "noise_level": 0.02,
+        "perspective": 5,
+        "affine_matrix": [
+          [
+            0.25,
+            0.0,
+            192.0
+          ],
+          [
+            -0.0,
+            0.25,
+            192.0
+          ]
+        ]
+      },
+      "num_ground_truth_points": 81,
+      "description": "Pair 4: scale=0.25, rotation=0\u00b0, translation=(0,0)"
+    }
+  ],
+  "description": "Synthetic lunar image pairs with known transformations"
+}

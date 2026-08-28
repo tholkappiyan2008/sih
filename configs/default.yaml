@@ -1,0 +1,155 @@
+# Lunar Registration System - Default Configuration
+# Chandrayaan-2 Multi-Modal Image Registration
+
+app:
+  name: "Lunar Registration System"
+  version: "1.0.0"
+  debug: false
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  max_upload_size_mb: 500
+
+storage:
+  upload_dir: "data/uploads"
+  results_dir: "data/results"
+  temp_dir: "data/temp"
+  max_files: 100
+
+matching:
+  method: auto  # auto | classical | deep
+  classical:
+    detector: sift  # sift | orb | akaze
+    nfeatures: 5000
+    ratio_threshold: 0.75
+    mutual_check: true
+  deep:
+    model: superpoint  # superpoint | loftr
+    confidence_threshold: 0.5
+  auto:
+    classical_threshold: 100  # min inliers to accept classical result
+    fallback_to_deep: true
+
+ransac:
+  method: cv2  # cv2 | pyransac
+  threshold: 3.0  # pixel threshold for inlier classification
+  max_iterations: 5000
+  confidence: 0.999
+  min_samples:
+    translation: 2
+    similarity: 3
+    affine: 3
+    homography: 4
+
+registration:
+  model: auto  # auto | translation | similarity | affine | homography
+  auto_selection:
+    prefer_simpler: true
+    min_inlier_ratio: 0.3
+    max_rmse_threshold: 5.0
+
+preprocessing:
+  normalization:
+    method: percentile  # minmax | zscore | percentile
+    percentile_low: 1
+    percentile_high: 99
+  contrast:
+    clahe: true
+    clahe_clip_limit: 2.0
+    clahe_grid_size: 8
+    gamma_correction: false
+    gamma_value: 1.0
+  denoising:
+    enabled: false
+    method: gaussian
+    strength: 1.0
+  invalid_value_handling:
+    replace_with: 0
+    mask_generation: true
+
+pyramid:
+  enabled: true
+  levels: 4
+  scale_factor: 0.5
+  coarse_to_fine: true
+
+subpixel:
+  enabled: true
+  method: phase_correlation  # phase_correlation | quadratic_fit | lucas_kanade
+  patch_size: 32
+  max_iterations: 20
+  convergence_threshold: 0.01
+
+spatial_distribution:
+  enabled: true
+  grid_rows: 4
+  grid_cols: 4
+  min_matches_per_cell: 1
+  coverage_threshold: 0.5
+
+mosaic:
+  enabled: true
+  blending: weighted  # weighted | multiband | simple
+  band_blend_radius: 5
+  output_format: geotiff
+
+evaluation:
+  compute_rmse: true
+  compute_mae: true
+  compute_coverage: true
+  ground_truth_available: false
+  synthetic_evaluation: false
+
+sensor:
+  ohrc:
+    type: panchromatic
+    typical_resolution: 0.3  # meters per pixel
+    bit_depth: 16
+    invalid_values: [0, 65535]
+  tmc2:
+    type: panchromatic
+    typical_resolution: 5.0  # meters per pixel
+    bit_depth: 8
+    invalid_values: [0, 255]
+  iirs:
+    type: hyperspectral
+    bands: 256
+    typical_resolution: 80.0  # meters per pixel
+    bit_depth: 16
+    invalid_values: [0, 65535]
+
+export:
+  formats:
+    - geotiff
+    - png
+    - jpeg
+    - csv
+    - json
+  geotiff_preserve_metadata: true
+  jpeg_quality: 95
+  png_compression: 6
+
+benchmarking:
+  methods:
+    - sift
+    - orb
+    - akaze
+    - deep
+    - proposed
+  synthetic_transforms:
+    scales: [0.25, 0.5, 1.0, 2.0, 4.0]
+    rotations: [0, 15, 30, 45, 90]
+    brightness_factors: [0.5, 0.75, 1.0, 1.25, 1.5]
+
+security:
+  allowed_extensions:
+    - .tif
+    - .tiff
+    - .png
+    - .jpg
+    - .jpeg
+    - .fits
+  max_image_dimensions: 20000  # max pixels on any side
+  sanitize_filenames: true

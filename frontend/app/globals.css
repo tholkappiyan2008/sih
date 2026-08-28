@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --foreground-rgb: 226, 232, 240;
+    --background-start-rgb: 6, 8, 16;
+    --background-end-rgb: 13, 16, 26;
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: rgb(var(--background-start-rgb));
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-lunar-900 border border-lunar-700 rounded-lg p-4;
+  }
+
+  .card-header {
+    @apply text-sm font-medium text-moonlight-cool mb-3 pb-2 border-b border-lunar-700;
+  }
+
+  .metric-value {
+    @apply text-2xl font-bold text-moonlight font-mono;
+  }
+
+  .metric-label {
+    @apply text-xs text-lunar-400 uppercase tracking-wider;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-accent-green/20 text-accent-green;
+  }
+
+  .badge-error {
+    @apply badge bg-accent-red/20 text-accent-red;
+  }
+
+  .badge-warning {
+    @apply badge bg-accent-yellow/20 text-accent-yellow;
+  }
+
+  .badge-info {
+    @apply badge bg-accent-blue/20 text-accent-blue;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-moonlight text-lunar-900 hover:bg-moonlight-cool;
+  }
+
+  .btn-secondary {
+    @apply btn bg-lunar-700 text-moonlight hover:bg-lunar-600;
+  }
+
+  .input {
+    @apply w-full bg-lunar-800 border border-lunar-600 rounded-lg px-3 py-2 
+           text-sm text-moonlight placeholder-lunar-400 
+           focus:outline-none focus:ring-2 focus:ring-accent-blue/50 focus:border-accent-blue;
+  }
+
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  .pipeline-stage {
+    @apply flex items-center gap-3 py-2 px-3 rounded-lg bg-lunar-800/50;
+  }
+
+  .pipeline-stage.completed {
+    @apply border-l-2 border-accent-green;
+  }
+
+  .pipeline-stage.running {
+    @apply border-l-2 border-accent-blue animate-pulse;
+  }
+
+  .pipeline-stage.failed {
+    @apply border-l-2 border-accent-red;
+  }
+
+  .image-comparison {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .viewer-container {
+    @apply relative overflow-hidden rounded-lg bg-lunar-950 border border-lunar-700;
+  }
+
+  .stat-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4;
+  }
+
+  .chart-container {
+    @apply bg-lunar-900 border border-lunar-700 rounded-lg p-4;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(226, 232, 240, 0.3);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.lunar.600') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: theme('colors.lunar.600');
+    border-radius: 3px;
+  }
+}
